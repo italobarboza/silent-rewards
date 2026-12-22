@@ -28,7 +28,7 @@ Requires Python 3 with `selenium`. Opens a headless Firefox with a temporary pro
 
 ### Packaging
 
-    mkdir -p dist && zip -r dist/silent-rewards-1.0.0.zip manifest.json LICENSE _locales src icons
+    mkdir -p dist && zip -r dist/silent-rewards-1.0.1.zip manifest.json LICENSE _locales src icons
 
 ### If a site changes its layout
 
@@ -70,7 +70,7 @@ Requer Python 3 com `selenium`. Abre um Firefox headless com perfil temporário:
 
 ### Empacotar
 
-    mkdir -p dist && zip -r dist/silent-rewards-1.0.0.zip manifest.json LICENSE _locales src icons
+    mkdir -p dist && zip -r dist/silent-rewards-1.0.1.zip manifest.json LICENSE _locales src icons
 
 ### Se um site mudar o layout
 

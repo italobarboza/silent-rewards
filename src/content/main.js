@@ -50,6 +50,7 @@
       setAttr(el, ATTR, notice === null ? "hidden" : "debug");
       setAttr(el, NOTICE_ATTR, notice);
     }
+    site.afterScan?.();
   }
 
   const detected = refreshOwnNames();

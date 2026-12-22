@@ -2,6 +2,12 @@
   display: none !important;
 }
 
+/* Twitch: the wrapper of a notice has its own margin, which would add up to a
+   blank gap after many redemptions. Hides it once everything inside is hidden. */
+:has(> [data-silent-rewards="hidden"]:is([data-test-selector="user-notice-line"], .user-notice-line)):not(:has(> :not([data-silent-rewards="hidden"]))) {
+  display: none !important;
+}
+
 /* Debug mode: the notice is a pseudo-element so the chat DOM is left untouched. */
 [data-silent-rewards="debug"] {
   font-size: 0 !important; /* hides loose text nodes */

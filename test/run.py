@@ -11,8 +11,8 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 UUID = "11111111-2222-4333-8444-555555555555"
 
 def notice(header, body=""):
-    return (f'<div style="border-color: red" class="rail"></div><div data-test-selector="user-notice-line"><div>'
-            f'<div class="channel-points-reward-line">{header}<div class="channel-points-reward-line__icon"></div>500</div></div>{body}</div>')
+    return (f'<div class="wrapper" style="display: flex; margin: 4px 0"><div style="border-color: red" class="rail"></div><div data-test-selector="user-notice-line"><div>'
+            f'<div class="channel-points-reward-line">{header}<div class="channel-points-reward-line__icon"></div>500</div></div>{body}</div></div>')
 
 def line(user):
     return f'<div class="chat-line__message" data-a-user="{user}"><span class="chat-author__display-name">{user}</span>: hi</div>'
@@ -28,6 +28,8 @@ TWITCH = {
     "native with text": (notice("Redeemed: Water", line("other")), "[data-test-selector]", True, False),
     "native with text, mine": (notice("Redeemed: Water", line("myself")), "[data-test-selector]", True, True),
     "colored rail": (notice("Other redeemed Water"), ".rail", True, False),
+    "wrapper margin": (notice("Other redeemed Water"), ".wrapper", True, False),
+    "wrapper margin, mine": (notice("MySelf redeemed Water"), ".wrapper", True, True),
     "prefix of my name": (notice("MySelf2 redeemed Water"), "[data-test-selector]", True, False),
     "7TV": ('<div class="seventv-message"><span class="seventv-reward-message-container"><span class="reward-username">Other</span></span></div>', ".seventv-message", True, False),
     "7TV, mine": ('<div class="seventv-message"><span class="seventv-reward-message-container"><span class="reward-username"> MySelf </span></span></div>', ".seventv-message", True, True),
@@ -64,6 +66,100 @@ FAKE_LOGIN = {
         script.remove();
         return users;""",
 }
+
+# Imitates Kick's virtualized list: 30px rows, 2px gap, rows 4 to 8 and 10 hidden.
+# Returns the space between visible neighbors in each stage.
+KICK_GAPS = """
+    const list = document.createElement("div");
+    list.style.position = "relative";
+    document.body.innerHTML = '<div id="chatroom-messages" style="height:150px;overflow:auto"></div>';
+    const box = document.body.firstChild;
+    box.append(list);
+    const scrollTo = (value) => { box.scrollTop = value; box.dispatchEvent(new Event("scroll")); };
+    const hidden = new Set([4, 5, 6, 7, 8, 10]);
+    let top = 0;
+    const rows = Array.from({ length: 14 }, (_, i) => {
+      const row = document.createElement("div");
+      row.dataset.index = i;
+      row.style.cssText = `position:absolute;top:0;transform:translateY(${top}px)`;
+      const height = hidden.has(i) ? 0 : 30;
+      row.innerHTML = `<div style="height:${height}px"${hidden.has(i) ? ' data-silent-rewards="hidden"' : ""}></div>`;
+      top += height + 2;
+      return row;
+    });
+    list.style.height = `${top - 2}px`;
+    list.append(...rows);
+    const y = (i) => rows[i].getBoundingClientRect().top;
+    const gaps = () => {
+      const shown = rows.filter((r) => r.isConnected && r.offsetHeight).map((r) => r.getBoundingClientRect());
+      return [...new Set(shown.slice(1).map((r, i) => r.top - shown[i].bottom))];
+    };
+    const result = {};
+    scrollTo(1e6);
+    const lastBefore = y(13);
+    SilentRewards.kick.afterScan();
+    result.closed = gaps();
+    result.newestStays = y(13) === lastBefore;
+    // A new redemption first gets an estimated height, which is later corrected.
+    const added = rows[0].cloneNode(true);
+    added.dataset.index = 14;
+    added.style.cssText = `position:absolute;top:0;transform:translateY(${top}px)`;
+    added.innerHTML = '<div style="height:0" data-silent-rewards="hidden"></div>';
+    const arrive = (follow) => {
+      const seen = [y(13)];
+      list.append(added);
+      for (const estimate of [75, 0]) {
+        list.style.height = `${top + estimate}px`;
+        SilentRewards.kick.afterScan();
+        seen.push(y(13)); // the site may paint before scrolling
+        if (follow) scrollTo(1e6);
+        seen.push(y(13));
+      }
+      added.remove();
+      list.style.height = `${top - 2}px`;
+      SilentRewards.kick.afterScan();
+      return seen.every((value) => value === seen[0]);
+    };
+    result.noBounce = arrive(true);
+    // Messages that do not fill the chat stay at the top.
+    box.style.height = "2000px";
+    scrollTo(0);
+    result.noBounceShort = arrive(true) && y(0) === box.getBoundingClientRect().top && gaps().join() === "2";
+    box.style.height = "150px";
+    scrollTo(1e6);
+    scrollTo(50);
+    result.noBounceReading = arrive(false);
+    // Scrolling away while the height is still an estimate must not leave
+    // messages pushed past the end of the list.
+    scrollTo(1e6);
+    list.append(added);
+    list.style.height = `${top + 75}px`;
+    SilentRewards.kick.afterScan();
+    scrollTo(1e6);
+    scrollTo(50);
+    list.style.height = `${top}px`;
+    SilentRewards.kick.afterScan();
+    result.noOverflow = rows[13].getBoundingClientRect().bottom <= list.getBoundingClientRect().bottom
+      && box.scrollHeight === list.offsetHeight;
+    added.remove();
+    list.style.height = `${top - 2}px`;
+    scrollTo(1e6);
+    scrollTo(50);
+    SilentRewards.kick.afterScan();
+    // Scrolling up unmounts the rows at the end; the others must not move.
+    const before = y(2);
+    rows.slice(6).forEach((r) => r.remove());
+    list.style.height = "2000px";
+    SilentRewards.kick.afterScan();
+    result.noJump = y(2) === before;
+    // Without hidden rows (debug mode, for example), nothing stays shifted.
+    list.style.height = `${top - 2}px`;
+    list.append(...rows.slice(6));
+    scrollTo(1e6);
+    list.querySelectorAll("[data-silent-rewards]").forEach((e) => e.removeAttribute("data-silent-rewards"));
+    SilentRewards.kick.afterScan();
+    result.restored = rows.every((r) => !r.style.translate);
+    return result;"""
 
 def messages(locale):
     with open(os.path.join(ROOT, "_locales", locale, "messages.json")) as f:
@@ -117,6 +213,15 @@ def run(site, locale):
         print(f"{'ok  ' if ok else 'FAIL'} {site} | login detection: {users}")
         if not ok:
             failures.append("login detection")
+        if site == "kick":
+            d.get("data:text/html,<!DOCTYPE html><body></body>")
+            result = d.execute_script(source + KICK_GAPS)
+            ok = result == {"closed": [2], "newestStays": True, "noBounce": True, "noOverflow": True, "noBounceShort": True, "noBounceReading": True, "noJump": True, "restored": True}
+            print(f"{'ok  ' if ok else 'FAIL'} kick | row positions: {result}")
+            if not ok:
+                failures.append("row positions")
+            d.get(url)
+            wait(d, "return document.querySelector(arguments[0])", container)
         chat = d.current_window_handle
         # WebDriver cannot navigate to moz-extension://, so Firefox itself opens the tab.
         with d.context(d.CONTEXT_CHROME):
@@ -154,7 +259,9 @@ def run(site, locale):
                     }, 50));""", container, html, selector, texts["notice"].replace("$1", "MySelf2" if "prefix" in name else "MySelf" if own else "Other"))
                 silenced = reward and not (own and show_own == "true")
                 # The colored rail is fully hidden in debug mode too.
-                expected = "visible" if not silenced else "notice" if debug and selector != ".rail" else "hidden"
+                # The wrapper must stay in debug mode, since it holds the notice.
+                expected = ("visible" if not silenced or (debug and selector == ".wrapper")
+                            else "notice" if debug and selector != ".rail" else "hidden")
                 ok = state == expected
                 print(f"{'ok  ' if ok else 'FAIL'} {site} | own={'show' if show_own == 'true' else 'hide'}{' debug' if debug else ''} | {name}: {state}")
                 if not ok:
