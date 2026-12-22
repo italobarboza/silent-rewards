@@ -2,6 +2,14 @@
   display: none !important;
 }
 
+/* Kick: its virtualized list measures each row as soon as it is added, before
+   the script runs. Redemptions must already be hidden by then: otherwise the
+   list keeps correcting heights and the scroll goes out of control.
+   Same selector as REWARD in kick.js. */
+:root:not([data-silent-rewards-debug]) #chatroom-messages .border-l-4:has(button + p.line-clamp-2):not([data-silent-rewards]) {
+  display: none !important;
+}
+
 /* Twitch: the wrapper of a notice has its own margin, which would add up to a
    blank gap after many redemptions. Hides it once everything inside is hidden. */
 :has(> [data-silent-rewards="hidden"]:is([data-test-selector="user-notice-line"], .user-notice-line)):not(:has(> :not([data-silent-rewards="hidden"]))) {
@@ -9,16 +17,27 @@
 }
 
 /* Debug mode: the notice is a pseudo-element so the chat DOM is left untouched. */
-[data-silent-rewards="debug"] {
+[data-silent-rewards="debug"],
+[data-silent-rewards-debug] #chatroom-messages .border-l-4:has(button + p.line-clamp-2):not([data-silent-rewards]) {
   font-size: 0 !important; /* hides loose text nodes */
 }
 
-[data-silent-rewards="debug"] > * {
+[data-silent-rewards="debug"] > *,
+[data-silent-rewards-debug] #chatroom-messages .border-l-4:has(button + p.line-clamp-2):not([data-silent-rewards]) > * {
   display: none !important;
+}
+
+/* Reserves the height of the notice until the script fills it in. */
+[data-silent-rewards-debug] #chatroom-messages .border-l-4:has(button + p.line-clamp-2):not([data-silent-rewards])::after {
+  content: "\a0";
 }
 
 [data-silent-rewards="debug"]::after {
   content: attr(data-silent-rewards-notice);
+}
+
+[data-silent-rewards="debug"]::after,
+[data-silent-rewards-debug] #chatroom-messages .border-l-4:has(button + p.line-clamp-2):not([data-silent-rewards])::after {
   display: block;
   padding: 4px 8px;
   font-size: 12px;

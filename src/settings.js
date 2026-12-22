@@ -3,7 +3,7 @@
 // Shared by the content scripts and the options page.
 globalThis.SilentRewards = {
   DEFAULTS: {
-    showOwn: true,
+    showOwn: false,
     // Shows a notice in place of each silenced redemption.
     debug: false,
     // Names entered manually, for when automatic detection fails.

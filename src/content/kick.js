@@ -4,6 +4,7 @@ SilentRewards.kick = (() => {
   // Kick gives redemptions no class of their own. This is the card structure:
   //   .border-l-4 > … > button (user) + p.line-clamp-2 ("redeemed <reward>")
   // It does not depend on the text, so it works in any language.
+  // hide.css uses the same selector to hide them before this script runs.
   const REWARD = "#chatroom-messages .border-l-4:has(button + p.line-clamp-2)";
 
   // The virtualized list reserves an estimated height for each new row and only

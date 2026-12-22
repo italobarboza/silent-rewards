@@ -257,6 +257,19 @@ def run(site, locale):
                       done(isHidden(el) ? 'hidden' : notice && emptied ? 'notice' : notice ? 'notice with visible redemption' : 'visible');
                       row.remove();
                     }, 50));""", container, html, selector, texts["notice"].replace("$1", "MySelf2" if "prefix" in name else "MySelf" if own else "Other"))
+                if site == "kick" and name == "redemption":
+                    # Kick measures the row right after adding it, before the script runs.
+                    first, final = d.execute_script("""
+                        const row = document.createElement('div');
+                        row.innerHTML = arguments[1];
+                        document.querySelector(arguments[0]).append(row);
+                        const first = row.offsetHeight;
+                        return new Promise(done => setTimeout(() => { done([first, row.offsetHeight]); row.remove(); }, 50));""",
+                        container, html)
+                    ok = first == final and (first > 0) == debug
+                    print(f"{'ok  ' if ok else 'FAIL'} kick |{' debug' if debug else ''} height when added: {first}, later: {final}")
+                    if not ok:
+                        failures.append("height when added")
                 silenced = reward and not (own and show_own == "true")
                 # The colored rail is fully hidden in debug mode too.
                 # The wrapper must stay in debug mode, since it holds the notice.
@@ -267,6 +280,12 @@ def run(site, locale):
                 if not ok:
                     failures.append(name)
 
+        d.switch_to.window(options)
+        default = wait(d, "return document.querySelector('input[name=showOwn]:checked')?.value")
+        ok = default == "false"
+        print(f"{'ok  ' if ok else 'FAIL'} {site} | own redemptions shown by default: {default}")
+        if not ok:
+            failures.append("default option")
         configure("true", "@MySelf")
         d.switch_to.window(options)
         shown = d.execute_script("return Object.fromEntries([...document.querySelectorAll('[data-i18n]')].map(e=>[e.dataset.i18n,e.textContent]))")
