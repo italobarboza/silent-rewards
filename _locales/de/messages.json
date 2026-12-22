@@ -1,0 +1,59 @@
+{
+  "extName": {
+    "message": "Silent Rewards für Twitch & Kick"
+  },
+  "extDescription": {
+    "message": "Entfernt von anderen Nutzern eingelöste Belohnungen aus dem Chat von Twitch und Kick."
+  },
+  "intro": {
+    "message": "Von anderen Nutzern eingelöste Belohnungen werden immer aus dem Chat von Twitch und Kick entfernt."
+  },
+  "ownLegend": {
+    "message": "Meine eigenen Einlösungen"
+  },
+  "ownShow": {
+    "message": "Anzeigen"
+  },
+  "ownHide": {
+    "message": "Ausblenden"
+  },
+  "debugLegend": {
+    "message": "Debug-Modus"
+  },
+  "debugLabel": {
+    "message": "Hinweis anstelle stummgeschalteter Einlösungen anzeigen"
+  },
+  "debugHint": {
+    "message": "Die Einlösung bleibt verborgen, und der Chat zeigt an, wessen Belohnung stummgeschaltet wurde."
+  },
+  "accountsLegend": {
+    "message": "Meine Konten"
+  },
+  "accountsHint": {
+    "message": "Dein Konto wird beim Öffnen der jeweiligen Website automatisch erkannt. Fülle die Felder nur aus, wenn es nicht oder falsch erkannt wird."
+  },
+  "twitchLabel": {
+    "message": "Twitch-Benutzername"
+  },
+  "kickLabel": {
+    "message": "Kick-Benutzername"
+  },
+  "detected": {
+    "message": "Erkanntes Konto: $1"
+  },
+  "notDetected": {
+    "message": "Noch kein Konto erkannt."
+  },
+  "saved": {
+    "message": "Änderungen gespeichert."
+  },
+  "saveError": {
+    "message": "Speichern fehlgeschlagen: $1"
+  },
+  "notice": {
+    "message": "🔇 Belohnung von $1 stummgeschaltet"
+  },
+  "noticeUnknown": {
+    "message": "🔇 Belohnung stummgeschaltet"
+  }
+}

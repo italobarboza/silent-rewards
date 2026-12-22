@@ -1,0 +1,59 @@
+{
+  "extName": {
+    "message": "Silent Rewards for Twitch & Kick"
+  },
+  "extDescription": {
+    "message": "Removes channel reward redemptions made by other users from Twitch and Kick chat."
+  },
+  "intro": {
+    "message": "Redemptions made by other users are always removed from Twitch and Kick chat."
+  },
+  "ownLegend": {
+    "message": "My own redemptions"
+  },
+  "ownShow": {
+    "message": "Show"
+  },
+  "ownHide": {
+    "message": "Hide"
+  },
+  "debugLegend": {
+    "message": "Debug mode"
+  },
+  "debugLabel": {
+    "message": "Show a notice in place of silenced redemptions"
+  },
+  "debugHint": {
+    "message": "The redemption stays hidden, and the chat tells you whose reward was silenced."
+  },
+  "accountsLegend": {
+    "message": "My accounts"
+  },
+  "accountsHint": {
+    "message": "Your account is detected automatically when you open each site. Fill this in only if it is not detected or is wrong."
+  },
+  "twitchLabel": {
+    "message": "Twitch username"
+  },
+  "kickLabel": {
+    "message": "Kick username"
+  },
+  "detected": {
+    "message": "Detected account: $1"
+  },
+  "notDetected": {
+    "message": "No account detected yet."
+  },
+  "saved": {
+    "message": "Changes saved."
+  },
+  "saveError": {
+    "message": "Could not save: $1"
+  },
+  "notice": {
+    "message": "🔇 Reward from $1 silenced"
+  },
+  "noticeUnknown": {
+    "message": "🔇 Reward silenced"
+  }
+}

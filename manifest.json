@@ -1,0 +1,35 @@
+{
+  "manifest_version": 3,
+  "name": "__MSG_extName__",
+  "version": "1.0.0",
+  "description": "__MSG_extDescription__",
+  "default_locale": "en",
+  "author": "Ítalo Barboza",
+  "homepage_url": "https://github.com/italobarboza/silent-rewards",
+  "icons": { "48": "icons/icon.svg", "96": "icons/icon.svg" },
+  "permissions": ["storage"],
+  "content_scripts": [
+    {
+      "matches": [
+        "https://www.twitch.tv/*",
+        "https://m.twitch.tv/*",
+        "https://dashboard.twitch.tv/*",
+        "https://kick.com/*",
+        "https://www.kick.com/*",
+        "https://dashboard.kick.com/*"
+      ],
+      "js": ["src/settings.js", "src/content/twitch.js", "src/content/kick.js", "src/content/main.js"],
+      "css": ["src/content/hide.css"],
+      "run_at": "document_end",
+      "all_frames": true
+    }
+  ],
+  "options_ui": { "page": "src/options/options.html", "open_in_tab": false },
+  "browser_specific_settings": {
+    "gecko": {
+      "id": "silent-rewards@barboza.dev",
+      "strict_min_version": "140.0",
+      "data_collection_permissions": { "required": ["none"] }
+    }
+  }
+}

@@ -1,0 +1,21 @@
+[data-silent-rewards="hidden"] {
+  display: none !important;
+}
+
+/* Debug mode: the notice is a pseudo-element so the chat DOM is left untouched. */
+[data-silent-rewards="debug"] {
+  font-size: 0 !important; /* hides loose text nodes */
+}
+
+[data-silent-rewards="debug"] > * {
+  display: none !important;
+}
+
+[data-silent-rewards="debug"]::after {
+  content: attr(data-silent-rewards-notice);
+  display: block;
+  padding: 4px 8px;
+  font-size: 12px;
+  font-style: italic;
+  opacity: 0.7;
+}

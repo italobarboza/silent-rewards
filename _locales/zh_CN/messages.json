@@ -1,0 +1,59 @@
+{
+  "extName": {
+    "message": "Silent Rewards (适用于 Twitch 和 Kick)"
+  },
+  "extDescription": {
+    "message": "从 Twitch 和 Kick 聊天中移除其他用户的奖励兑换消息。"
+  },
+  "intro": {
+    "message": "其他用户的奖励兑换消息始终会从 Twitch 和 Kick 聊天中移除。"
+  },
+  "ownLegend": {
+    "message": "我自己的兑换"
+  },
+  "ownShow": {
+    "message": "显示"
+  },
+  "ownHide": {
+    "message": "隐藏"
+  },
+  "debugLegend": {
+    "message": "调试模式"
+  },
+  "debugLabel": {
+    "message": "在被屏蔽的兑换位置显示提示"
+  },
+  "debugHint": {
+    "message": "兑换消息仍会隐藏，聊天中会提示被屏蔽的是谁的奖励。"
+  },
+  "accountsLegend": {
+    "message": "我的账号"
+  },
+  "accountsHint": {
+    "message": "打开各网站时会自动识别您的账号。仅在未识别或识别错误时填写。"
+  },
+  "twitchLabel": {
+    "message": "Twitch 用户名"
+  },
+  "kickLabel": {
+    "message": "Kick 用户名"
+  },
+  "detected": {
+    "message": "已识别的账号：$1"
+  },
+  "notDetected": {
+    "message": "尚未识别到账号。"
+  },
+  "saved": {
+    "message": "更改已保存。"
+  },
+  "saveError": {
+    "message": "无法保存：$1"
+  },
+  "notice": {
+    "message": "🔇 已屏蔽 $1 的奖励"
+  },
+  "noticeUnknown": {
+    "message": "🔇 已屏蔽奖励"
+  }
+}

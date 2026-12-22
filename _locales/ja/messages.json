@@ -1,0 +1,59 @@
+{
+  "extName": {
+    "message": "Silent Rewards (Twitch・Kick対応)"
+  },
+  "extDescription": {
+    "message": "TwitchとKickのチャットから、他のユーザーによる報酬の引き換えを非表示にします。"
+  },
+  "intro": {
+    "message": "他のユーザーによる報酬の引き換えは、TwitchとKickのチャットで常に非表示になります。"
+  },
+  "ownLegend": {
+    "message": "自分の引き換え"
+  },
+  "ownShow": {
+    "message": "表示する"
+  },
+  "ownHide": {
+    "message": "表示しない"
+  },
+  "debugLegend": {
+    "message": "デバッグモード"
+  },
+  "debugLabel": {
+    "message": "非表示にした引き換えの代わりに通知を表示する"
+  },
+  "debugHint": {
+    "message": "引き換えは非表示のまま、誰の報酬だったかをチャットに表示します。"
+  },
+  "accountsLegend": {
+    "message": "自分のアカウント"
+  },
+  "accountsHint": {
+    "message": "アカウントは各サイトを開くと自動的に検出されます。検出されない場合や間違っている場合のみ入力してください。"
+  },
+  "twitchLabel": {
+    "message": "Twitchのユーザー名"
+  },
+  "kickLabel": {
+    "message": "Kickのユーザー名"
+  },
+  "detected": {
+    "message": "検出されたアカウント: $1"
+  },
+  "notDetected": {
+    "message": "アカウントはまだ検出されていません。"
+  },
+  "saved": {
+    "message": "変更を保存しました。"
+  },
+  "saveError": {
+    "message": "保存できませんでした: $1"
+  },
+  "notice": {
+    "message": "🔇 $1さんの報酬を非表示にしました"
+  },
+  "noticeUnknown": {
+    "message": "🔇 報酬を非表示にしました"
+  }
+}

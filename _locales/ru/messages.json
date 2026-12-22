@@ -1,0 +1,59 @@
+{
+  "extName": {
+    "message": "Silent Rewards для Twitch и Kick"
+  },
+  "extDescription": {
+    "message": "Убирает из чата Twitch и Kick награды, полученные другими пользователями."
+  },
+  "intro": {
+    "message": "Награды, полученные другими пользователями, всегда убираются из чата Twitch и Kick."
+  },
+  "ownLegend": {
+    "message": "Мои собственные награды"
+  },
+  "ownShow": {
+    "message": "Показывать"
+  },
+  "ownHide": {
+    "message": "Скрывать"
+  },
+  "debugLegend": {
+    "message": "Режим отладки"
+  },
+  "debugLabel": {
+    "message": "Показывать уведомление вместо скрытых наград"
+  },
+  "debugHint": {
+    "message": "Награда остаётся скрытой, а в чате указано, чья она была."
+  },
+  "accountsLegend": {
+    "message": "Мои аккаунты"
+  },
+  "accountsHint": {
+    "message": "Ваш аккаунт определяется автоматически при открытии каждого сайта. Заполняйте поля, только если он не определён или определён неверно."
+  },
+  "twitchLabel": {
+    "message": "Имя пользователя Twitch"
+  },
+  "kickLabel": {
+    "message": "Имя пользователя Kick"
+  },
+  "detected": {
+    "message": "Определён аккаунт: $1"
+  },
+  "notDetected": {
+    "message": "Аккаунт пока не определён."
+  },
+  "saved": {
+    "message": "Изменения сохранены."
+  },
+  "saveError": {
+    "message": "Не удалось сохранить: $1"
+  },
+  "notice": {
+    "message": "🔇 Награда пользователя $1 скрыта"
+  },
+  "noticeUnknown": {
+    "message": "🔇 Награда скрыта"
+  }
+}

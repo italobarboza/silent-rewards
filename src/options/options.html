@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <title data-i18n="extName"></title>
+  <link rel="stylesheet" href="options.css">
+</head>
+<body>
+  <main>
+    <p data-i18n="intro"></p>
+
+    <fieldset>
+      <legend data-i18n="ownLegend"></legend>
+      <label><input type="radio" name="showOwn" value="true"> <span data-i18n="ownShow"></span></label>
+      <label><input type="radio" name="showOwn" value="false"> <span data-i18n="ownHide"></span></label>
+    </fieldset>
+
+    <fieldset>
+      <legend data-i18n="debugLegend"></legend>
+      <label><input id="debug" type="checkbox" aria-describedby="debugHint"> <span data-i18n="debugLabel"></span></label>
+      <p id="debugHint" class="hint" data-i18n="debugHint"></p>
+    </fieldset>
+
+    <fieldset id="accounts">
+      <legend data-i18n="accountsLegend"></legend>
+      <p class="hint" data-i18n="accountsHint"></p>
+      <label for="twitchUser" data-i18n="twitchLabel"></label>
+      <input id="twitchUser" type="text" autocomplete="off" spellcheck="false" aria-describedby="twitchStatus">
+      <p id="twitchStatus" class="hint"></p>
+      <label for="kickUser" data-i18n="kickLabel"></label>
+      <input id="kickUser" type="text" autocomplete="off" spellcheck="false" aria-describedby="kickStatus">
+      <p id="kickStatus" class="hint"></p>
+    </fieldset>
+
+    <p id="saved" role="status"></p>
+  </main>
+  <script src="../settings.js"></script>
+  <script src="options.js"></script>
+</body>
+</html>

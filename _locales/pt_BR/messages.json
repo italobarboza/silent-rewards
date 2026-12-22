@@ -1,0 +1,59 @@
+{
+  "extName": {
+    "message": "Silent Rewards para Twitch e Kick"
+  },
+  "extDescription": {
+    "message": "Remove do chat da Twitch e do Kick os resgates de recompensas feitos por outros usuários."
+  },
+  "intro": {
+    "message": "Os resgates de outros usuários são sempre removidos do chat da Twitch e do Kick."
+  },
+  "ownLegend": {
+    "message": "Meus próprios resgates"
+  },
+  "ownShow": {
+    "message": "Exibir"
+  },
+  "ownHide": {
+    "message": "Ocultar"
+  },
+  "debugLegend": {
+    "message": "Modo de debug"
+  },
+  "debugLabel": {
+    "message": "Mostrar um aviso no lugar dos resgates silenciados"
+  },
+  "debugHint": {
+    "message": "O resgate continua oculto, e o chat informa de quem era a recompensa silenciada."
+  },
+  "accountsLegend": {
+    "message": "Minhas contas"
+  },
+  "accountsHint": {
+    "message": "Sua conta é reconhecida automaticamente ao abrir cada site. Preencha apenas se ela não for reconhecida ou estiver errada."
+  },
+  "twitchLabel": {
+    "message": "Usuário na Twitch"
+  },
+  "kickLabel": {
+    "message": "Usuário no Kick"
+  },
+  "detected": {
+    "message": "Conta reconhecida: $1"
+  },
+  "notDetected": {
+    "message": "Nenhuma conta reconhecida ainda."
+  },
+  "saved": {
+    "message": "Alterações salvas."
+  },
+  "saveError": {
+    "message": "Não foi possível salvar: $1"
+  },
+  "notice": {
+    "message": "🔇 Recompensa de $1 silenciada"
+  },
+  "noticeUnknown": {
+    "message": "🔇 Recompensa silenciada"
+  }
+}

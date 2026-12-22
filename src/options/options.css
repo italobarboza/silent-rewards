@@ -1,0 +1,11 @@
+:root { color-scheme: light dark; font: 15px/1.5 system-ui, sans-serif; }
+body { margin: 0; padding: 16px; }
+main { max-width: 520px; }
+p { margin: 0 0 16px; }
+fieldset { margin: 0 0 16px; padding: 12px 16px; border: 1px solid color-mix(in srgb, currentColor 25%, transparent); border-radius: 8px; }
+legend { padding: 0 6px; font-weight: 600; }
+fieldset label { display: block; margin: 4px 0; }
+input[type="radio"], input[type="checkbox"] { margin: 0 6px 0 0; accent-color: #7c4dff; }
+input[type="text"] { box-sizing: border-box; width: 100%; padding: 7px 10px; font: inherit; }
+.hint { margin: 4px 0 12px; font-size: 13px; opacity: .75; }
+#saved { min-height: 1.5em; margin: 0; font-size: 13px; }

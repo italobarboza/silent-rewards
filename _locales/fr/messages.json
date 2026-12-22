@@ -1,0 +1,59 @@
+{
+  "extName": {
+    "message": "Silent Rewards pour Twitch et Kick"
+  },
+  "extDescription": {
+    "message": "Supprime du chat Twitch et Kick les récompenses échangées par les autres utilisateurs."
+  },
+  "intro": {
+    "message": "Les récompenses échangées par les autres utilisateurs sont toujours supprimées du chat Twitch et Kick."
+  },
+  "ownLegend": {
+    "message": "Mes propres récompenses"
+  },
+  "ownShow": {
+    "message": "Afficher"
+  },
+  "ownHide": {
+    "message": "Masquer"
+  },
+  "debugLegend": {
+    "message": "Mode débogage"
+  },
+  "debugLabel": {
+    "message": "Afficher un avis à la place des récompenses masquées"
+  },
+  "debugHint": {
+    "message": "La récompense reste masquée et le chat indique qui l’avait échangée."
+  },
+  "accountsLegend": {
+    "message": "Mes comptes"
+  },
+  "accountsHint": {
+    "message": "Votre compte est détecté automatiquement à l’ouverture de chaque site. Ne remplissez ces champs que s’il n’est pas détecté ou s’il est incorrect."
+  },
+  "twitchLabel": {
+    "message": "Nom d’utilisateur Twitch"
+  },
+  "kickLabel": {
+    "message": "Nom d’utilisateur Kick"
+  },
+  "detected": {
+    "message": "Compte détecté : $1"
+  },
+  "notDetected": {
+    "message": "Aucun compte détecté pour le moment."
+  },
+  "saved": {
+    "message": "Modifications enregistrées."
+  },
+  "saveError": {
+    "message": "Impossible d’enregistrer : $1"
+  },
+  "notice": {
+    "message": "🔇 Récompense de $1 masquée"
+  },
+  "noticeUnknown": {
+    "message": "🔇 Récompense masquée"
+  }
+}

@@ -1,0 +1,59 @@
+{
+  "extName": {
+    "message": "Silent Rewards para Twitch y Kick"
+  },
+  "extDescription": {
+    "message": "Elimina del chat de Twitch y Kick los canjes de recompensas hechos por otros usuarios."
+  },
+  "intro": {
+    "message": "Los canjes de otros usuarios siempre se eliminan del chat de Twitch y Kick."
+  },
+  "ownLegend": {
+    "message": "Mis propios canjes"
+  },
+  "ownShow": {
+    "message": "Mostrar"
+  },
+  "ownHide": {
+    "message": "Ocultar"
+  },
+  "debugLegend": {
+    "message": "Modo de depuración"
+  },
+  "debugLabel": {
+    "message": "Mostrar un aviso en lugar de los canjes silenciados"
+  },
+  "debugHint": {
+    "message": "El canje sigue oculto y el chat indica de quién era la recompensa silenciada."
+  },
+  "accountsLegend": {
+    "message": "Mis cuentas"
+  },
+  "accountsHint": {
+    "message": "Tu cuenta se detecta automáticamente al abrir cada sitio. Rellena esto solo si no se detecta o es incorrecta."
+  },
+  "twitchLabel": {
+    "message": "Usuario de Twitch"
+  },
+  "kickLabel": {
+    "message": "Usuario de Kick"
+  },
+  "detected": {
+    "message": "Cuenta detectada: $1"
+  },
+  "notDetected": {
+    "message": "Aún no se ha detectado ninguna cuenta."
+  },
+  "saved": {
+    "message": "Cambios guardados."
+  },
+  "saveError": {
+    "message": "No se pudo guardar: $1"
+  },
+  "notice": {
+    "message": "🔇 Recompensa de $1 silenciada"
+  },
+  "noticeUnknown": {
+    "message": "🔇 Recompensa silenciada"
+  }
+}
